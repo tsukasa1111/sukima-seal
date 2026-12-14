@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>シール喫茶｜すきま百貨店</title>
+<meta name="description" content="クリームソーダやプリン、どうぶつのぷっくりシールで平成風のシール帳を作ろう。好きな位置に貼って大きさや向きを変えたら、PNGで保存できます。">
+<meta name="theme-color" content="#fcd5e1">
+<link rel="icon" href="soda.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="stickers.js"></script>
+<script defer src="export.js"></script>
+<script defer src="seal.js"></script>
+  <!-- share -->
+  <link rel="canonical" href="https://tsukasa1111.github.io/sukima-seal/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="すきま百貨店">
+  <meta property="og:title" content="シール喫茶｜すきま百貨店">
+  <meta property="og:description" content="クリームソーダやプリン、どうぶつのぷっくりシールで平成風のシール帳を作ろう。好きな位置に貼って大きさや向きを変えたら、PNGで保存できます。">
+  <meta property="og:url" content="https://tsukasa1111.github.io/sukima-seal/">
+  <meta property="og:image" content="https://tsukasa1111.github.io/sukima-seal/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="シール喫茶｜すきま百貨店">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /share -->
+</head>
+<body>
+<header>
+  <div class="safe-actions"><a href="../sukima-arcade/">← すきま百貨店</a></div>
+  <div class="brand"><img src="soda.svg" alt="" width="76" height="76"><h1>シール喫茶</h1><span aria-hidden="true">✧</span></div>
+  <p>好きなシールを選んで、台紙に貼ろう。</p>
+</header>
+<main>
+  <section class="book" aria-label="シール帳">
+    <div class="cover">
+      <canvas width="1200" height="1350" id="board" tabindex="0" aria-label="シール台紙" aria-describedby="help"></canvas>
+      <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <p id="help">シールはドラッグで移動できます。<span>台紙にフォーカスして、スペースで選択、矢印キーで移動、Deleteで削除できます。</span></p>
+    <div class="edit" aria-label="選んだシールの編集">
+      <button type="button" id="smaller">小さく</button>
+      <button type="button" id="larger">大きく</button>
+      <button type="button" id="rotate">回す</button>
+      <button type="button" id="remove">はがす</button>
+    </div>
+  </section>
+  <section class="panel" aria-label="シールを選ぶ">
+    <div class="tray">
+      <h2>本日のシール</h2>
+      <div id="list"></div>
+    </div>
+    <div class="row">
+      <span class="label">台紙</span><div id="papers" role="group" aria-label="台紙の色"></div>
+      <button id="undo" disabled>↶ 戻す</button><button id="clear">全消し</button>
+    </div>
+    <div class="actions">
+      <button id="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>PNGで保存</button>
+      <button id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M6 11H3v10h18V11h-3"/></svg><span>シェア</span></button>
+    </div>
+    <p id="fallback" hidden></p>
+  </section>
+</main>
+<div id="live" aria-live="polite"></div>
+<p id="status" role="status"></p>
+</body>
+</html>
